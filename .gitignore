@@ -1,0 +1,15 @@
+# dependencies & build output
+node_modules/
+dist/
+
+# accidental `bd init` scaffolding — not part of the chotki tool.
+# The local .beads is kept on disk as a dev database for the e2e test.
+.beads/
+.agents/
+.codex/
+.claude/
+AGENTS.md
+CLAUDE.md
+.dolt/
+*.db
+.beads-credential-key

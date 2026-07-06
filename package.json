@@ -1,0 +1,51 @@
+{
+  "name": "chotki",
+  "version": "0.1.0",
+  "description": "Live TUI viewer for beads (bd) tasks, epics and worktrees",
+  "type": "module",
+  "bin": {
+    "chotki": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "prepack": "tsc"
+  },
+  "keywords": [
+    "beads",
+    "bd",
+    "tui",
+    "ink",
+    "issue-tracker",
+    "cli",
+    "dashboard"
+  ],
+  "author": "Mariusz Peplinski <mmarez@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mariusz-peplinski/chotki.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mariusz-peplinski/chotki/issues"
+  },
+  "homepage": "https://github.com/mariusz-peplinski/chotki#readme",
+  "dependencies": {
+    "ink": "^7.1.0",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "ink-testing-library": "^4.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
