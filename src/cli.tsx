@@ -5,23 +5,23 @@ import {render} from 'ink';
 import {discoverProject} from './beads/discover.js';
 import {App} from './ui/App.js';
 
-const HELP = `chotki — żywy podgląd zadań beads (bd)
+const HELP = `chotki — live viewer for beads (bd) tasks
 
-Użycie:
-  chotki [katalog]        podgląd projektu z .beads (domyślnie: bieżący katalog)
-  chotki -C <katalog>     jak wyżej
+Usage:
+  chotki [dir]           view the project's .beads (default: current directory)
+  chotki -C <dir>        same, for an explicit directory
 
-Klawisze:
-  j/k ↑/↓     nawigacja po liście    1/2/3, tab   widoki (zadania/epiki/aktywność)
-  ^d/^u       przewijanie szczegółów f            filtr statusu
-  PgUp/PgDn   strona listy · g/G     c            pokaż/ukryj zamknięte
-  /           szukanie               r            odśwież ręcznie
-  q           wyjście
+Keys:
+  j/k ↑/↓     move in the list       1/2/3, tab   views (tasks/epics/activity)
+  ^d/^u       scroll the detail pane f            cycle status filter
+  PgUp/PgDn   page the list · g/G    c            show/hide closed
+  /           search                 r            manual refresh
+  q           quit
 
-Opcje:
-  -C, --dir <katalog>   projekt do obserwowania
-  -h, --help            ta pomoc
-  -V, --version         wersja
+Options:
+  -C, --dir <dir>   project to watch
+  -h, --help        this help
+  -V, --version     version
 `;
 
 const VERSION = '0.1.0';
@@ -53,7 +53,7 @@ if (values.version) {
 }
 
 if (!process.stdin.isTTY || !process.stdout.isTTY) {
-  console.error('chotki wymaga interaktywnego terminala (TTY).');
+  console.error('chotki requires an interactive terminal (TTY).');
   process.exit(1);
 }
 
@@ -61,8 +61,8 @@ const startDir = values.dir ?? positionals[0] ?? process.cwd();
 const project = discoverProject(startDir);
 if (!project) {
   console.error(
-    `Nie znaleziono katalogu .beads w "${path.resolve(startDir)}" ani powyżej.\n` +
-      `Uruchom chotki w projekcie z beads albo wskaż go: chotki -C <katalog>.`,
+    `No .beads directory found in "${path.resolve(startDir)}" or any parent.\n` +
+      `Run chotki inside a beads project, or point it at one: chotki -C <dir>.`,
   );
   process.exit(1);
 }

@@ -33,7 +33,7 @@ describe.skipIf(!hasDb)('App e2e (real bd)', () => {
       expect(lastFrame()).toContain('chotki');
 
       stdin.write('2'); // epics view — dev db has none
-      await waitFor(() => lastFrame()!.includes('brak zadań'));
+      await waitFor(() => lastFrame()!.includes('no tasks match'));
 
       stdin.write('1');
       await waitFor(() => lastFrame()!.includes('Test task for schema discovery'));

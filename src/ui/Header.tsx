@@ -11,7 +11,7 @@ export interface HeaderProps {
 export function Header({projectName, issues, lastRefresh, error}: HeaderProps) {
   const count = (status: string) => issues.filter((i) => i.status === status).length;
   const time = lastRefresh
-    ? new Date(lastRefresh).toLocaleTimeString('pl-PL', {hour12: false})
+    ? new Date(lastRefresh).toLocaleTimeString('en-GB', {hour12: false})
     : '…';
 
   return (

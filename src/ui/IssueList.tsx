@@ -30,7 +30,7 @@ export function IssueList({
   if (rows.length === 0) {
     return (
       <Box height={height} alignItems="center" justifyContent="center">
-        <Text dimColor>brak zadań pasujących do filtrów</Text>
+        <Text dimColor>no tasks match the filters</Text>
       </Box>
     );
   }

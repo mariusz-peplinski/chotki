@@ -30,9 +30,9 @@ export interface AppProps {
 }
 
 const VIEW_LABELS: Array<{view: View; label: string}> = [
-  {view: 'tasks', label: '1 Zadania'},
-  {view: 'epics', label: '2 Epiki'},
-  {view: 'activity', label: '3 Aktywność'},
+  {view: 'tasks', label: '1 Tasks'},
+  {view: 'epics', label: '2 Epics'},
+  {view: 'activity', label: '3 Activity'},
 ];
 
 export function App({projectDir, beadsDir, projectName}: AppProps) {
@@ -197,7 +197,7 @@ export function App({projectDir, beadsDir, projectName}: AppProps) {
   const filterBits: string[] = [];
   if (state.statusFilter) filterBits.push(`status: ${state.statusFilter}`);
   if (state.showClosed) filterBits.push('+closed');
-  if (state.search) filterBits.push(`szukaj: "${state.search}"`);
+  if (state.search) filterBits.push(`search: "${state.search}"`);
 
   return (
     <Box flexDirection="column" width={columns} height={termRows}>
@@ -244,7 +244,7 @@ export function App({projectDir, beadsDir, projectName}: AppProps) {
             />
           ) : (
             <Box height={innerHeight} alignItems="center" justifyContent="center">
-              <Text dimColor>ładowanie…</Text>
+              <Text dimColor>loading…</Text>
             </Box>
           )}
         </Box>
@@ -265,15 +265,15 @@ export function App({projectDir, beadsDir, projectName}: AppProps) {
       <Box paddingX={1}>
         {state.searchInput !== null ? (
           <Text>
-            <Text color="cyan">szukaj: </Text>
+            <Text color="cyan">search: </Text>
             {state.searchInput}
             <Text inverse> </Text>
-            <Text dimColor>  (enter zatwierdź · esc wyczyść)</Text>
+            <Text dimColor>  (enter to apply · esc to clear)</Text>
           </Text>
         ) : (
           <Text dimColor wrap="truncate-end">
-            j/k ruch · ^d/^u przewiń szczegóły · tab/1-3 widok · f filtr · c ukończone · / szukaj ·
-            r odśwież · q wyjście
+            j/k move · ^d/^u scroll detail · tab/1-3 views · f filter · c closed · / search · r
+            refresh · q quit
           </Text>
         )}
       </Box>

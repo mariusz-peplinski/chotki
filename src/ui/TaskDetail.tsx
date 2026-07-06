@@ -11,7 +11,7 @@ export function TaskDetail({lines, scroll, height}: TaskDetailProps) {
   if (lines.length === 0) {
     return (
       <Box height={height} alignItems="center" justifyContent="center">
-        <Text dimColor>wybierz zadanie</Text>
+        <Text dimColor>select a task</Text>
       </Box>
     );
   }
@@ -33,7 +33,7 @@ export function TaskDetail({lines, scroll, height}: TaskDetailProps) {
         </Text>
       ))}
       {hasMoreBelow ? (
-        <Text dimColor>↓ {lines.length - scroll - bodyHeight} więcej (^d)</Text>
+        <Text dimColor>↓ {lines.length - scroll - bodyHeight} more (^d)</Text>
       ) : null}
     </Box>
   );

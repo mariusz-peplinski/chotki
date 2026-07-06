@@ -40,11 +40,11 @@ export function buildDetailLines(
   });
 
   const meta: string[] = [];
-  if (issue.assignee) meta.push(`przypisane: ${issue.assignee}`);
+  if (issue.assignee) meta.push(`assignee: ${issue.assignee}`);
   else if (issue.owner) meta.push(`owner: ${issue.owner}`);
   if (issue.estimated_minutes) meta.push(`est. ${issue.estimated_minutes}min`);
-  meta.push(`zmiana ${timeAgo(issue.updated_at)} temu`);
-  if (issue.closed_at) meta.push(`zamknięte ${timeAgo(issue.closed_at)} temu`);
+  meta.push(`updated ${timeAgo(issue.updated_at)} ago`);
+  if (issue.closed_at) meta.push(`closed ${timeAgo(issue.closed_at)} ago`);
   push(meta.join(' · '), {dim: true});
 
   if (issue.labels?.length) {
@@ -56,7 +56,7 @@ export function buildDetailLines(
     const barWidth = 20;
     const filled = total_children > 0 ? Math.round((closed_children / total_children) * barWidth) : 0;
     out.push({
-      text: `postęp: [${'█'.repeat(filled)}${'░'.repeat(barWidth - filled)}] ${closed_children}/${total_children}`,
+      text: `progress: [${'█'.repeat(filled)}${'░'.repeat(barWidth - filled)}] ${closed_children}/${total_children}`,
       color: 'green',
     });
   }
@@ -68,7 +68,7 @@ export function buildDetailLines(
   }
 
   if (issue.description?.trim()) {
-    section('opis');
+    section('description');
     push(issue.description);
   }
   if (issue.acceptance_criteria?.trim()) {
@@ -76,29 +76,29 @@ export function buildDetailLines(
     push(issue.acceptance_criteria);
   }
   if (issue.notes?.trim()) {
-    section('notatki');
+    section('notes');
     push(issue.notes);
   }
 
   const blockers = blockedBy(issue, ctx.byId);
   if (blockers.length > 0) {
-    section('zablokowane przez');
+    section('blocked by');
     for (const b of blockers) push(`⊘ ${b.id} ${b.title}`, {color: statusColor(b.status)});
   }
   const blocking = blocks(issue, ctx.issues);
   if (blocking.length > 0) {
-    section('blokuje');
+    section('blocks');
     for (const b of blocking) push(`→ ${b.id} ${b.title}`, {color: statusColor(b.status)});
   }
 
   const count = issue.comment_count ?? 0;
   if (count > 0) {
-    section(`komentarze (${count})`);
+    section(`comments (${count})`);
     if (ctx.comments === 'loading' || ctx.comments === undefined) {
-      push('… ładowanie komentarzy', {dim: true});
+      push('… loading comments', {dim: true});
     } else {
       for (const c of ctx.comments) {
-        push(`${c.author} · ${timeAgo(c.created_at)} temu`, {color: 'cyan'});
+        push(`${c.author} · ${timeAgo(c.created_at)} ago`, {color: 'cyan'});
         push(c.text);
         out.push({text: ''});
       }
